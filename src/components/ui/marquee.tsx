@@ -11,7 +11,6 @@ interface MarqueeProps {
 }
 
 export default function Marquee({ items, skills }: MarqueeProps) {
-  // Use skills if provided, otherwise fall back to items
   const content = skills || items;
 
   if (!content) return null;
@@ -54,7 +53,6 @@ export default function Marquee({ items, skills }: MarqueeProps) {
         {content.map((item, index) => renderContent(item, index))}
       </div>
 
-      {/* must have both of these in order to work */}
     </div>
   );
 }

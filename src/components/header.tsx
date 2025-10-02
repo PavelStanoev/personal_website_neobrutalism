@@ -23,7 +23,6 @@ const Header = () => {
             items-right justify-end px-4 md:px-12 bg-main/80
             border-4 border-border shadow-shadow"
         >
-          {/* Desktop Navigation */}
           <div className="hidden md:flex items-center text-base lg:text-lg space-x-6">
             <NavLinks />
             <div className="flex items-center gap-4">
@@ -39,7 +38,6 @@ const Header = () => {
             </div>
           </div>
 
-          {/* Mobile Menu Toggle */}
           <div className="md:hidden flex items-center gap-4">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>

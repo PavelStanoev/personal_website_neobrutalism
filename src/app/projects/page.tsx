@@ -13,12 +13,15 @@ export default function Projects() {
     {
       title: "My Portfolio v2",
       description: "A revamped version of my portfolio styled neobrutalisticly",
-      technologies: ["Next.js", "Tailwind CSS", "Neobrutalism"],
+      technologies: ["Next.js", "Tailwind CSS", "Neobrutalism", "React Hook Form", "Yep"],
       githubUrl:
         "https://github.com/PavelStanoev/personal_website_neobrutalism",
       category: "Web page",
       disableLiveDemo: true,
       liveDemoTooltip: "You're already viewing this site!",
+      liveUrl: undefined,
+      disableCode: undefined,
+      codeTooltip: undefined,
     },
     {
       title: "Linear regression model",
@@ -28,6 +31,9 @@ export default function Projects() {
       liveDemoTooltip: "The project doesn't have preview",
       githubUrl: "https://github.com/PavelStanoev/Data-Science-Project-",
       category: "Data Science",
+      liveUrl: undefined,
+      disableCode: undefined,
+      codeTooltip: undefined,
     },
     {
       title: "My Portfolio v1",
@@ -38,6 +44,9 @@ export default function Projects() {
       liveDemoTooltip: "I had to move the project to get my domain",
       githubUrl: "https://github.com/PavelStanoev/personal_website",
       category: "Web page",
+      liveUrl: undefined,
+      disableCode: undefined,
+      codeTooltip: undefined,
     },
     {
       title: "Classification on Heart Failure",
@@ -48,54 +57,66 @@ export default function Projects() {
       githubUrl:
         "https://github.com/PavelStanoev/Heart-Failure-Classification---Regression-and-SVM",
       category: "Data Science",
+      liveUrl: undefined,
+      disableCode: undefined,
+      codeTooltip: undefined,
     },
   ];
 
   return (
-    <div className="flex flex-col h-full">
-      <Header />
-      <div className="flex-1 pt-8 md:pt-10 pb-10">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-foreground mb-2">Projects</h1>
-          <p className="text-foreground/70">
-            Here are some of the projects I've worked on recently.
-          </p>
-        </div>
+    <div className="min-h-screen flex items-start lg:items-center justify-center p-0 md:p-4">
+      <div className="w-full min-h-screen md:min-h-0 lg:h-[700px] md:w-[1000px] md:max-w-[1000px] bg-background dark:bg-secondary-background overflow-hidden md:border-4 md:border-border md:shadow-[10px_10px_0_0_#000] md:rounded-[5px]">
+        <div className="h-full w-full max-w-6xl mx-auto px-4 md:px-12">
+          <div className="flex flex-col h-full">
+            <Header />
+            <div className="flex-1 pt-8 md:pt-10 pb-10">
+              <div className="max-w-4xl mx-auto px-4 md:px-8 w-full">
+                <div className="mb-8">
+                  <h1 className="text-3xl font-bold text-foreground mb-2">Projects</h1>
+                  <p className="text-foreground/70">
+                    Here are some of the projects I&apos;ve worked on recently.
+                  </p>
+                </div>
 
-        {/* Projects Display */}
-
-        <div className="w-full flex justify-center mb-12">
-          <Carousel
-            className="w-full max-w-full"
-            opts={{
-              align: "start",
-              slidesToScroll: 2,
-              containScroll: "trimSnaps",
-            }}
-          >
-            <CarouselContent className="pt-2 pb-10">
-              {demoProjects.map((project, index) => (
-                <CarouselItem key={index} className="basis-full md:basis-1/2">
-                  <div className="h-full px-1">
-                    <ProjectCard
-                      title={project.title}
-                      description={project.description}
-                      technologies={project.technologies}
-                      liveUrl={project.liveUrl}
-                      githubUrl={project.githubUrl}
-                      category={project.category}
-                      disableLiveDemo={project.disableLiveDemo}
-                      disableCode={project.disableCode}
-                      liveDemoTooltip={project.liveDemoTooltip}
-                      codeTooltip={project.codeTooltip}
-                    />
-                  </div>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            <CarouselPrevious />
-            <CarouselNext />
-          </Carousel>
+                <div className="w-full flex justify-center mb-8 overflow-visible relative">
+                  <Carousel
+                    className="w-full max-w-full overflow-visible relative"
+                    opts={{
+                      align: "start",
+                      slidesToScroll: "auto",
+                      containScroll: "trimSnaps",
+                    }}
+                  >
+                    <CarouselContent className="pt-2 pb-8">
+                      {demoProjects.map((project, index) => (
+                        <CarouselItem
+                          key={index}
+                          className="basis-full md:basis-1/2 overflow-visible"
+                        >
+                          <div className="h-full px-1 overflow-visible">
+                            <ProjectCard
+                              title={project.title}
+                              description={project.description}
+                              technologies={project.technologies}
+                              liveUrl={project.liveUrl}
+                              githubUrl={project.githubUrl}
+                              category={project.category}
+                              disableLiveDemo={project.disableLiveDemo}
+                              disableCode={project.disableCode}
+                              liveDemoTooltip={project.liveDemoTooltip}
+                              codeTooltip={project.codeTooltip}
+                            />
+                          </div>
+                        </CarouselItem>
+                      ))}
+                    </CarouselContent>
+                    <CarouselPrevious />
+                    <CarouselNext />
+                  </Carousel>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

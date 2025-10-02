@@ -31,11 +31,11 @@ import {
 } from "react-icons/si";
 import { FaTheaterMasks } from "react-icons/fa";
 import Star9 from "./stars/s9";
+import { ContactForm } from "./contact-form";
 
 const HeroSection = memo(function HeroSection() {
   return (
     <div className="flex flex-col h-full relative">
-      {/* Grid Background - positioned to start below header */}
       <div
         className={cn(
           "absolute inset-0 -left-4 -right-4 md:-left-12 md:-right-12 z-0",
@@ -46,13 +46,10 @@ const HeroSection = memo(function HeroSection() {
         )}
       />
 
-      {/* Radial gradient for faded look at edges */}
       <div className="pointer-events-none absolute inset-0 -left-4 -right-4 md:-left-12 md:-right-12 z-1 bg-background dark:bg-secondary-background [mask-image:radial-gradient(ellipse_at_center,transparent_1%,black)]"></div>
 
-      {/* Hero Content */}
       <section className="flex-1 py-6 px-4 sm:py-12 sm:px-8 lg:py-16 lg:px-12 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 items-center h-full">
-          {/* Text Content - Centered on small/medium, left on large */}
           <div className="space-y-4 order-1 lg:order-1 text-center lg:text-left">
             <div className="space-y-3">
               <div
@@ -84,7 +81,7 @@ const HeroSection = memo(function HeroSection() {
               </div>
 
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-heading text-foreground leading-tight">
-                I'm{" "}
+                I&apos;m{" "}
                 <span className="relative px-2 sm:mr-2 mr-0 md:[&_svg]:size-[45px] sm:[&_svg]:size-7 rounded-base border-1 border-border/20 dark:border-border/70 bg-main/30">
                   Pavel Stanoev
                   <Star9
@@ -104,13 +101,12 @@ const HeroSection = memo(function HeroSection() {
             </div>
 
             <p className="text-sm sm:text-base text-foreground leading-relaxed max-w-md mx-auto md:mx-0 md:max-w-none">
-              Based in Bulgaria, I'm a Fullstack Developer with a focus on
+              Based in Bulgaria, I&apos;m a Fullstack Developer with a focus on
               backend development and a strong interest in web technologies. I
               enjoy working with data, designing efficient systems, and building
               engaging digital experiences end to end.
             </p>
 
-            {/* Social Links */}
             <div className="flex items-center gap-3 justify-center lg:justify-start">
               <Link
                 href="https://github.com/"
@@ -144,17 +140,14 @@ const HeroSection = memo(function HeroSection() {
               </Link>
             </div>
             <div className="flex justify-center lg:justify-start">
-              <Button
-                size="lg"
-                className="w-auto"
-                variant="default"
-              >
-                <span>Get in touch</span>
-              </Button>
+              <ContactForm>
+                <Button size="lg" className="w-auto" variant="secondary">
+                  <span>Get in touch</span>
+                </Button>
+              </ContactForm>
             </div>
           </div>
 
-          {/* Image - Below text for small/medium, right side for large */}
           <div className="flex justify-center order-2 lg:order-2">
             <div className="scale-80 sm:scale-90 lg:scale-100">
               <PolaroidCard imageUrl="/pavel.png" username="@pavelstanoev" />
@@ -163,7 +156,6 @@ const HeroSection = memo(function HeroSection() {
         </div>
       </section>
 
-      {/* Skills Marquee at the end of hero section */}
       <div className="relative z-10 -mx-6 md:-mx-12 mb-6">
         <Marquee
           skills={[

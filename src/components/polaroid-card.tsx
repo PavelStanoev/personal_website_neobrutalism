@@ -14,7 +14,6 @@ const PolaroidCard = ({
 }: PolaroidCardProps) => {
   return (
     <div className={`relative ${className}`}>
-      {/* Polaroid Card - Made bigger and wider */}
       <div className="bg-zinc-100 dark:bg-zinc-800 border-2 border-border rounded-base p-6 shadow-shadow">
         <div className="text-chart-3">
           <Star22
@@ -24,7 +23,6 @@ const PolaroidCard = ({
           />
         </div>
 
-        {/* Image Container - Wider and taller */}
         <div className="rounded-base border-2 border-border overflow-hidden mb-4 bg-main/40">
           <img
             src={imageUrl}
@@ -33,7 +31,6 @@ const PolaroidCard = ({
           />
         </div>
 
-        {/* Username */}
         <div className="text-center">
           <p className="text-2xl font-bold text-black dark:text-white">
             {username}

@@ -1,7 +1,11 @@
-import type { NextConfig } from "next";
+// Import the MDX plugin
+const withMDX = require('@next/mdx')();
 
-const nextConfig: NextConfig = {
-  /* config options here */
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  // Configure pageExtensions to support MDX
+  pageExtensions: ['js', 'jsx', 'mdx', 'ts', 'tsx'],
 };
 
-export default nextConfig;
+// Use the MDX plugin
+module.exports = withMDX(nextConfig);

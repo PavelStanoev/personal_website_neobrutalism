@@ -52,7 +52,6 @@ const Pagination: React.FC<PaginationProps> = ({
 
   return (
     <div className="flex items-center justify-center gap-2">
-      {/* Previous Button */}
       <Button
         variant="neutral"
         size="sm"
@@ -64,7 +63,6 @@ const Pagination: React.FC<PaginationProps> = ({
         Previous
       </Button>
 
-      {/* Page Numbers */}
       <div className="flex items-center gap-1">
         {getVisiblePages().map((page, index) => (
           <React.Fragment key={index}>
@@ -86,7 +84,6 @@ const Pagination: React.FC<PaginationProps> = ({
         ))}
       </div>
 
-      {/* Next Button */}
       <Button
         variant="neutral"
         size="sm"

@@ -36,18 +36,14 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
 }) => {
   return (
     <div className="bg-main/80 border-4 border-border shadow-[8px_8px_0px_0px_#000] rounded-none p-6 hover:shadow-[12px_12px_0px_0px_#000] hover:-translate-x-1 hover:-translate-y-1 hover:z-10 transition-all duration-200 ease-out flex flex-col h-full relative z-10">
-      {/* Category Badge */}
       <div className="text-sm text-gray-800 mb-2 font-medium">{category}</div>
 
-      {/* Project Title */}
       <h3 className="text-xl font-bold text-black mb-3">{title}</h3>
 
-      {/* Project Description */}
       <p className="text-black text-sm mb-4 leading-relaxed flex-grow">
         {description}
       </p>
 
-      {/* Technologies */}
       <div className="flex flex-wrap gap-2 mb-6">
         {technologies.map((tech, index) => (
           <span
@@ -59,10 +55,8 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
         ))}
       </div>
 
-      {/* Action Buttons - Always at bottom */}
       <TooltipProvider>
         <div className="flex gap-3 mt-auto">
-          {/* Live Demo */}
           {(liveUrl || disableLiveDemo) && (
             <Tooltip>
               <TooltipTrigger asChild>
@@ -93,14 +87,19 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                 </div>
               </TooltipTrigger>
               {disableLiveDemo && liveDemoTooltip && (
-                <TooltipContent>
+                <TooltipContent 
+                  side="bottom" 
+                  sideOffset={8}
+                  className="z-[100] max-w-[200px]"
+                  avoidCollisions={true}
+                  collisionPadding={20}
+                >
                   <p>{liveDemoTooltip}</p>
                 </TooltipContent>
               )}
             </Tooltip>
           )}
 
-          {/* Code Button */}
           {(githubUrl || disableCode) && (
             <Tooltip>
               <TooltipTrigger asChild>
@@ -131,7 +130,13 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                 </div>
               </TooltipTrigger>
               {disableCode && codeTooltip && (
-                <TooltipContent>
+                <TooltipContent 
+                  side="bottom" 
+                  sideOffset={8}
+                  className="z-[100] max-w-[200px]"
+                  avoidCollisions={true}
+                  collisionPadding={20}
+                >
                   <p>{codeTooltip}</p>
                 </TooltipContent>
               )}
