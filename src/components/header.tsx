@@ -11,6 +11,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
+import { ContactForm } from "./contact-form";
 
 const Header = () => {
   const { theme, setTheme } = useTheme();
@@ -26,7 +27,9 @@ const Header = () => {
           <div className="hidden md:flex items-center text-base lg:text-lg space-x-6">
             <NavLinks />
             <div className="flex items-center gap-4">
-              <Button variant={"secondary"}>Get in Touch!</Button>
+              <ContactForm>
+                <Button variant={"secondary"}>Get in Touch!</Button>
+              </ContactForm>
 
               <Button
                 variant="secondary"
@@ -48,9 +51,11 @@ const Header = () => {
               <DropdownMenuContent align="end" className="w-56">
                 <MobileNavItems />
                 <DropdownMenuSeparator />
-                <DropdownMenuItem className="cursor-pointer flex justify-center">
-                  Get in Touch!
-                </DropdownMenuItem>
+                <ContactForm>
+                  <DropdownMenuItem className="cursor-pointer flex justify-center">
+                    Get in Touch!
+                  </DropdownMenuItem>
+                </ContactForm>
                 <DropdownMenuItem
                   className="cursor-pointer flex justify-center"
                   onClick={() => setTheme(theme === "dark" ? "light" : "dark")}

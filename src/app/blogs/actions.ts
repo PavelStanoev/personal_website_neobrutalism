@@ -1,6 +1,7 @@
 "use server";
 
 import { createClient } from "@/utils/supabase/server";
+import { Resend } from "resend";
 
 export interface BlogPost {
   id: number;
@@ -105,6 +106,90 @@ export async function trackView(
     return {
       success: false,
       error: "An unexpected error occurred while tracking view",
+    };
+  }
+}
+
+export interface ContactFormData {
+  name: string;
+  email: string;
+  message: string;
+  recaptchaToken: string;
+}
+
+async function verifyRecaptcha(token: string): Promise<boolean> {
+  const secretKey = process.env.RECAPTCHA_SECRET_KEY;
+
+  try {
+    const response = await fetch(
+      `https://www.google.com/recaptcha/api/siteverify?secret=${secretKey}&response=${token}`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+      }
+    );
+
+    const data = await response.json();
+    return data.success;
+  } catch (error) {
+    console.error("Error verifying reCAPTCHA:", error);
+    return false;
+  }
+}
+
+export async function sendContactEmail(
+  formData: ContactFormData
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    const { name, email, message, recaptchaToken } = formData;
+
+    if (!name || !email || !message || !recaptchaToken) {
+      return { success: false, error: "Missing required fields" };
+    }
+
+    // Verify reCAPTCHA
+    const isRecaptchaValid = await verifyRecaptcha(recaptchaToken);
+    if (!isRecaptchaValid) {
+      return { success: false, error: "reCAPTCHA verification failed" };
+    }
+
+    const resend = new Resend(process.env.RESEND_API_KEY);
+
+    const { data, error } = await resend.emails.send({
+      from: "Contact Form <pavelstanoev@wehunt.dev>",
+      to: ["pstpogo@gmail.com"],
+      replyTo: email,
+      subject: `New Contact Form Message from ${name}`,
+      html: `
+        <h2>New Contact Form Submission</h2>
+        <p><strong>Name:</strong> ${name}</p>
+        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Message:</strong></p>
+        <p>${message.replace(/\n/g, "<br>")}</p>
+      `,
+      text: `
+        New Contact Form Submission
+        
+        Name: ${name}
+        Email: ${email}
+        Message: ${message}
+      `,
+    });
+
+    if (error) {
+      console.error("Error sending email:", error);
+      return { success: false, error: "Failed to send email" };
+    }
+
+    console.log("Email sent successfully:", data);
+    return { success: true };
+  } catch (error) {
+    console.error("Unexpected error in sendContactEmail:", error);
+    return {
+      success: false,
+      error: "An unexpected error occurred while sending email",
     };
   }
 }

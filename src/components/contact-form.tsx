@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import ReCAPTCHA from "react-google-recaptcha";
+import { sendContactEmail } from "@/app/blogs/actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -19,6 +20,7 @@ import {
   DialogTrigger,
   DialogClose,
 } from "@/components/ui/dialog";
+import { toast } from "sonner"
 
 const schema = yup
   .object({
@@ -67,33 +69,29 @@ export function ContactForm({ children }: ContactFormProps) {
 
   const onSubmit = async (data: ContactFormData) => {
     if (!recaptchaToken) {
-      alert("Please complete the reCAPTCHA verification");
+      toast.error("reCAPTCHA verification failed. Please try again.");
       return;
     }
 
     try {
-      // TODO: Replace with your actual email sending logic
-      console.log("Form data:", data);
-      console.log("reCAPTCHA token:", recaptchaToken);
+      const result = await sendContactEmail({
+        ...data,
+        recaptchaToken,
+      });
 
-      // Here you would send both the form data and recaptchaToken to your API
-      // Your API should verify the recaptchaToken with Google's servers
+      if (!result.success) {
+        throw new Error(result.error || "Failed to send message");
+      }
 
-      // Simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-
-      // Close dialog and reset form on success
       setIsOpen(false);
       reset();
       setRecaptchaToken(null);
       recaptchaRef.current?.reset();
 
-      // You can add a toast notification here
-      alert("Message sent successfully!");
+      toast.success("Message sent successfully!");
     } catch (error) {
       console.error("Error sending message:", error);
-      alert("Failed to send message. Please try again.");
-      // Reset reCAPTCHA on error
+      toast.error("Failed to send message. Please try again.");
       recaptchaRef.current?.reset();
       setRecaptchaToken(null);
     }
@@ -102,7 +100,6 @@ export function ContactForm({ children }: ContactFormProps) {
   const handleDialogClose = (open: boolean) => {
     setIsOpen(open);
     if (!open) {
-      // Reset form and reCAPTCHA when dialog closes
       reset();
       setRecaptchaToken(null);
       recaptchaRef.current?.reset();
