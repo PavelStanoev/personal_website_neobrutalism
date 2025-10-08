@@ -47,7 +47,7 @@ export default async function Blogs() {
 
                 {formattedPosts.length === 0 && (
                   <div className="text-center text-foreground/70">
-                    No blog posts found. Make sure you've run the seed SQL
+                    No blog posts found. Make sure you&apos;ve run the seed SQL
                     script.
                   </div>
                 )}
